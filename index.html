@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FitZone Gampola - The best 24/7 gym in Gampola. Personal training, yoga, and nutrition plans. Transform your body today!"
+    />
+    <title>FitZone Gampola | 24/7 Gym & Fitness Center</title>
+
+    <!-- Google Fonts: Teko (Bold/Headings) and Roboto (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Teko:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --color-orange: #ff5722;
+        --color-red: #d50000;
+        --color-black: #080808;
+        --color-dark-grey: #121212;
+        --color-white: #ffffff;
+        --color-text-grey: #e0e0e0;
+        --font-heading: "Teko", sans-serif;
+        --font-body: "Roboto", sans-serif;
+        --container-width: 1200px;
+        --spacing-section: 80px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-body);
+        background-color: var(--color-black);
+        color: var(--color-white);
+        line-height: 1.6;
+        overflow-x: hidden;
+        padding-bottom: 70px; /* Space for sticky mobile nav */
+      }
+
+      @media (min-width: 768px) {
+        body {
+          padding-bottom: 0;
+        }
+      }
+
+      /* --- TYPOGRAPHY --- */
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: var(--font-heading);
+        text-transform: uppercase;
+        line-height: 1.1;
+      }
+
+      h2 {
+        font-size: 3rem;
+        color: var(--color-white);
+        margin-bottom: 1.5rem;
+        position: relative;
+        display: inline-block;
+      }
+
+      /* Underline decoration for headings */
+      h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--color-orange);
+        margin-top: 5px;
+      }
+
+      p {
+        color: var(--color-text-grey);
+        margin-bottom: 1rem;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      /* --- UTILITIES --- */
+      .container {
+        width: 100%;
+        max-width: var(--container-width);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .text-center {
+        text-align: center;
+      }
+      .text-orange {
+        color: var(--color-orange);
+      }
+      .text-red {
+        color: var(--color-red);
+      }
+      .font-bold {
+        font-weight: 700;
+      }
+
+      /* --- BUTTONS --- */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 30px;
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          background-color 0.2s ease;
+        letter-spacing: 1px;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background-color: var(--color-orange);
+        color: var(--color-white);
+      }
+
+      .btn-primary:hover {
+        background-color: var(--color-red);
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        border: 2px solid var(--color-white);
+        color: var(--color-white);
+      }
+
+      .btn-outline:hover {
+        background-color: var(--color-white);
+        color: var(--color-black);
+      }
+
+      /* --- HEADER & NAV --- */
+      header {
+        background-color: rgba(8, 8, 8, 0.95);
+        padding: 15px 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 2px solid var(--color-dark-grey);
+      }
+
+      .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-family: var(--font-heading);
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--color-white);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-transform: uppercase;
+      }
+
+      .logo svg {
+        fill: var(--color-orange);
+        width: 32px;
+        height: 32px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-links a {
+        margin-left: 20px;
+        font-size: 1.2rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .nav-links a:hover {
+        color: var(--color-orange);
+      }
+
+      @media (min-width: 768px) {
+        .nav-links {
+          display: block;
+        }
+      }
+
+      /* --- HERO SECTION --- */
+      #hero {
+        height: 100vh;
+        min-height: 600px;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)),
+          url("https://picsum.photos/seed/gymhero2/1920/1080.jpg") center/cover
+            no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding-top: 60px; /* Offset for fixed header */
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 0px var(--color-black);
+      }
+
+      @media (min-width: 768px) {
+        .hero-content h1 {
+          font-size: 5.5rem;
+        }
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        max-width: 600px;
+        margin: 0 auto 30px auto;
+        color: #ddd;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        justify-content: center;
+      }
+
+      @media (min-width: 768px) {
+        .hero-actions {
+          flex-direction: row;
+        }
+      }
+
+      .hero-cta-wrapper {
+        margin-top: 20px;
+      }
+
+      /* --- ABOUT SECTION --- */
+      #about {
+        padding: var(--spacing-section) 0;
+        background-color: var(--color-dark-grey);
+      }
+
+      .about-text {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .about-text p {
+        font-size: 1.25rem;
+        color: var(--color-white);
+      }
+
+      /* --- SERVICES SECTION --- */
+      #services {
+        padding: var(--spacing-section) 0;
+        background-color: var(--color-black);
+      }
+
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      @media (min-width: 768px) {
+        .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .services-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .service-card {
+        background-color: var(--color-dark-grey);
+        padding: 40px 20px;
+        text-align: center;
+        border-bottom: 4px solid var(--color-orange);
+        transition: transform 0.2s;
+      }
+
+      .service-card:hover {
+        transform: translateY(-5px);
+        border-bottom-color: var(--color-red);
+      }
+
+      .service-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+        color: var(--color-orange);
+      }
+
+      .service-card h3 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+
+      /* --- TESTIMONIALS SECTION --- */
+      #testimonials {
+        padding: var(--spacing-section) 0;
+        background-color: var(--color-dark-grey);
+      }
+
+      .testimonial-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 40px;
+      }
+
+      @media (min-width: 768px) {
+        .testimonial-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .testimonial-card {
+        background-color: var(--color-black);
+        padding: 30px;
+        border-left: 5px solid var(--color-orange);
+        position: relative;
+      }
+
+      .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 10px;
+        right: 20px;
+        font-family: var(--font-heading);
+        font-size: 4rem;
+        color: #333;
+      }
+
+      .testimonial-text {
+        font-size: 1.1rem;
+        font-style: italic;
+        margin-bottom: 15px;
+      }
+
+      .testimonial-author {
+        font-weight: bold;
+        color: var(--color-orange);
+        text-transform: uppercase;
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+      }
+
+      /* --- CONTACT SECTION --- */
+      #contact {
+        padding: var(--spacing-section) 0;
+        background-color: var(--color-black);
+      }
+
+      .contact-wrapper {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      @media (min-width: 768px) {
+        .contact-wrapper {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .contact-info-item {
+        margin-bottom: 30px;
+      }
+
+      .contact-info-item h3 {
+        font-size: 1.5rem;
+        color: var(--color-orange);
+        margin-bottom: 5px;
+      }
+
+      .contact-info-item a,
+      .contact-info-item p {
+        font-size: 1.2rem;
+        color: var(--color-white);
+      }
+
+      .map-container {
+        width: 100%;
+        height: 350px;
+        background-color: #333;
+        overflow: hidden;
+      }
+
+      .map-container iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        filter: grayscale(100%) contrast(1.2) invert(92%);
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background-color: var(--color-black);
+        padding: 40px 20px 80px 20px; /* Extra bottom padding for mobile sticky nav */
+        text-align: center;
+        border-top: 1px solid #333;
+      }
+
+      @media (min-width: 768px) {
+        footer {
+          padding-bottom: 40px;
+        }
+      }
+
+      footer p {
+        font-size: 0.9rem;
+        color: #666;
+      }
+
+      /* --- MOBILE STICKY NAV --- */
+      .mobile-sticky-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-black);
+        display: flex;
+        border-top: 2px solid var(--color-red);
+        z-index: 2000;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.5);
+      }
+
+      @media (min-width: 768px) {
+        .mobile-sticky-nav {
+          display: none;
+        }
+      }
+
+      .sticky-btn {
+        flex: 1;
+        padding: 15px;
+        text-align: center;
+        font-family: var(--font-heading);
+        font-size: 1.2rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+      }
+
+      .sticky-btn svg {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      .btn-call {
+        background-color: var(--color-orange);
+      }
+      .btn-whatsapp {
+        background-color: #25d366;
+      }
+
+      /* Animation Class */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease-out,
+          transform 0.6s ease-out;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container nav-container">
+        <a href="#" class="logo">
+          <!-- Minimal Dumbbell Icon -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M20.57 14.86L22 13.43L20.57 12L17 15.57L8.43 7L12 3.43L10.57 2L9.14 3.43L7.71 2L5.57 4.14L4.14 2.71L2.71 4.14L4.14 5.57L2 7.71L3.43 9.14L2 10.57L3.43 12L7 8.43L15.57 17L12 20.57L13.43 22L14.86 20.57L16.29 22L18.43 19.86L19.86 21.29L21.29 19.86L19.86 18.43L22 16.29L20.57 14.86Z"
+            />
+          </svg>
+          FitZone Gampola
+        </a>
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+      <div class="container hero-content fade-in">
+        <h1>Transform Your Body.<br />Transform Your Life.</h1>
+        <p>
+          Modern 24/7 gym promoting health in the Gampola community. Join the
+          movement today.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start Your Journey</a>
+          <a href="tel:+94770000000" class="btn btn-outline">Call Now</a>
+        </div>
+
+        <div class="hero-cta-wrapper" style="margin-top: 20px">
+          <a
+            href="https://wa.me/94770000000"
+            class="text-white font-bold"
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 5px;
+              font-size: 1.1rem;
+            "
+          >
+            <span style="font-size: 1.5rem">&#128242;</span> WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+      <div class="container text-center fade-in">
+        <h2>Who We Are</h2>
+        <div class="about-text">
+          <p>
+            Gampola FitZone is a modern 24/7 gym dedicated to helping the local
+            community achieve strength, confidence, and better health. We don't
+            just provide equipment; we provide an environment where champions
+            are made.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+      <div class="container text-center fade-in">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+          <!-- Card 1 -->
+          <div class="service-card">
+            <div class="service-icon">&#128170;</div>
+            <h3>Personal Training</h3>
+            <p>Expert guidance tailored to your specific goals.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="service-card">
+            <div class="service-icon">&#128172;</div>
+            <h3>Yoga Classes</h3>
+            <p>Find your balance and flexibility with daily sessions.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="service-card">
+            <div class="service-icon">&#128094;</div>
+            <h3>Gym Membership</h3>
+            <p>24/7 access to top-tier equipment and facilities.</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="service-card">
+            <div class="service-icon">&#127822;</div>
+            <h3>Nutrition Plans</h3>
+            <p>Fuel your body right with custom meal plans.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials">
+      <div class="container fade-in">
+        <div class="text-center">
+          <h2>Success Stories</h2>
+        </div>
+        <div class="testimonial-grid">
+          <!-- Testimonial 1 -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "Lost 10kg in 3 months! The atmosphere here is unmatched. It
+              pushes you to do your best every single day."
+            </p>
+            <p class="testimonial-author">– Member A</p>
+          </div>
+          <!-- Testimonial 2 -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              "Best trainers in Kandy district. They really care about your form
+              and progress. Highly recommended!"
+            </p>
+            <p class="testimonial-author">– Newbie</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+      <div class="container fade-in">
+        <div class="text-center">
+          <h2>Find Us</h2>
+        </div>
+        <div class="contact-wrapper" style="margin-top: 40px">
+          <!-- Contact Info -->
+          <div class="contact-info">
+            <div class="contact-info-item">
+              <h3>Address</h3>
+              <p>123 Main Street, Gampola,<br />Sri Lanka 20000</p>
+            </div>
+            <div class="contact-info-item">
+              <h3>Phone</h3>
+              <a href="tel:+94770000000">+94 77 000 0000</a>
+            </div>
+            <div class="contact-info-item">
+              <h3>Email</h3>
+              <a href="mailto:info@fitzonegampola.com"
+                >info@fitzonegampola.com</a
+              >
+            </div>
+            <div class="contact-info-item">
+              <h3>Hours</h3>
+              <p>Open 24 Hours / 7 Days a Week</p>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div class="map-container">
+            <!-- Embedded Google Map for Gampola -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63320.54851842946!2d80.549!3d7.165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae366266498acd3%3A0x411a3818a1e03c35!2sGampola%2C%20Sri%20Lanka!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <p>&copy; 2023 FitZone Gampola. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Bar -->
+    <div class="mobile-sticky-nav">
+      <a href="tel:+94770000000" class="sticky-btn btn-call">
+        <!-- Phone Icon -->
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
+          />
+        </svg>
+        Call Now
+      </a>
+      <a href="https://wa.me/94770000000" class="sticky-btn btn-whatsapp">
+        <!-- WhatsApp Icon -->
+        <svg viewBox="0 0 24 24">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+          />
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+
+    <!-- JSON-LD Local Business Schema for SEO/GMB -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "GymOrFitnessCenter",
+        "name": "FitZone Gampola",
+        "image": "https://picsum.photos/seed/gymhero2/1920/1080.jpg",
+        "telephone": "+94770000000",
+        "email": "info@fitzonegampola.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "123 Main Street",
+          "addressLocality": "Gampola",
+          "addressRegion": "Central",
+          "postalCode": "20000",
+          "addressCountry": "LK"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        },
+        "priceRange": "$$"
+      }
+    </script>
+
+    <!-- JavaScript for Animation -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Simple Intersection Observer for fade-in animations
+        const observerOptions = {
+          threshold: 0.1,
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, observerOptions);
+
+        const fadeElements = document.querySelectorAll(".fade-in");
+        fadeElements.forEach((el) => observer.observe(el));
+      });
+    </script>
+  </body>
+</html>
